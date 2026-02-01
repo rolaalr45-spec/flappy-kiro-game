@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flappy Kiro - لعبة النحلة الطائرة</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#FFD700">
+</head>
+<body>
+    <div id="gameContainer">
+        <h1>🐝 Flappy Kiro 🐝</h1>
+        <canvas id="gameCanvas" width="400" height="600"></canvas>
+        <div id="gameInfo">
+            <div>النقاط: <span id="score" class="score">0</span></div>
+            <div>أفضل نتيجة: <span id="highScore" class="score">0</span></div>
+        </div>
+        <div id="instructions">
+            اضغط مسطحة المسافة أو انقر للطيران!
+        </div>
+    </div>
+    
+    <script src="assetManager.js"></script>
+    <script src="sunflowerRenderer.js"></script>
+    <script src="enhancedAudioSystem.js"></script>
+    <script src="particles.js"></script>
+    <script src="game.js"></script>
+    
+    <script>
+        // Register service worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then((registration) => {
+                        console.log('SW registered: ', registration);
+                    })
+                    .catch((registrationError) => {
+                        console.log('SW registration failed: ', registrationError);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>

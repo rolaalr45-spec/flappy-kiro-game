@@ -1,0 +1,28 @@
+{
+    "name": "Flappy Kiro - لعبة النحلة الطائرة",
+    "short_name": "Flappy Kiro",
+    "description": "لعبة Flappy Bird ممتعة باللغة العربية مع شخصية النحلة الجميلة",
+    "start_url": "./index.html",
+    "display": "standalone",
+    "background_color": "#87CEEB",
+    "theme_color": "#FFD700",
+    "orientation": "portrait",
+    "lang": "ar",
+    "dir": "rtl",
+    "icons": [
+        {
+            "src": "assets/نحله.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ],
+    "categories": ["games", "entertainment"],
+    "screenshots": [
+        {
+            "src": "img/example-ui.png",
+            "sizes": "400x600",
+            "type": "image/png"
+        }
+    ]
+}

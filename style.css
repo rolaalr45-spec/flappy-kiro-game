@@ -1,0 +1,140 @@
+/* Flappy Kiro Game Styles */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Cairo', Arial, sans-serif;
+    background: linear-gradient(135deg, #87CEEB, #B0E0E6, #F0F8FF);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+#gameContainer {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+h1 {
+    margin: 0 0 15px 0;
+    color: #333;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+#gameCanvas {
+    border: 4px solid #333;
+    border-radius: 12px;
+    background: linear-gradient(to bottom, #87CEEB 0%, #B0E0E6 30%, #E0F6FF 70%, #F0F8FF 100%);
+    cursor: pointer;
+    transition: transform 0.1s ease;
+}
+
+#gameCanvas:hover {
+    transform: scale(1.02);
+}
+
+#gameCanvas:active {
+    transform: scale(0.98);
+}
+
+#gameInfo {
+    margin-top: 15px;
+    display: flex;
+    justify-content: space-around;
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+}
+
+.score {
+    color: #FF6B35;
+    font-weight: 700;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+#instructions {
+    margin-top: 12px;
+    font-size: 14px;
+    color: #666;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 680px) {
+    #gameContainer {
+        padding: 15px;
+        margin: 10px;
+    }
+    
+    #gameCanvas {
+        width: 350px;
+        height: 525px;
+    }
+    
+    h1 {
+        font-size: 24px;
+    }
+    
+    #gameInfo {
+        font-size: 16px;
+    }
+    
+    #instructions {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 520px) {
+    #gameCanvas {
+        width: 300px;
+        height: 450px;
+    }
+}
+
+@media (max-width: 420px) {
+    #gameCanvas {
+        width: 280px;
+        height: 420px;
+    }
+}
+
+/* Animation for score updates */
+@keyframes scoreUpdate {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.score-update {
+    animation: scoreUpdate 0.3s ease;
+}
+
+/* Loading animation */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #FF6B35;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
